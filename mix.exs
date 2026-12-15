@@ -88,8 +88,8 @@ defmodule Astarte.VMQ.Plugin.Mixfile do
       {:vernemq_dev, github: "vernemq/vernemq_dev"},
       {:excoveralls, "~> 0.15", only: :test},
       {:pretty_log, "~> 0.1"},
-      # https://github.com/elixir-horde/horde/pull/291
-      {:horde, github: "noaccOS/horde", branch: "push-ozyqtonylvpv"},
+      # https://github.com/elixir-horde/horde/pull/307
+      {:horde, github: "noaccOS/horde", branch: "push-lltzzsxmwmnm"},
       {:dialyxir, "~> 1.4", only: [:dev, :ci], runtime: false},
       {:xandra, "~> 0.19.4"},
       {:castore, "~> 1.0"},
