@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.3.8] - 2026-12-16
+
+### Fixed
+
+- Ensure consistent RPC status
+
 ## [1.3.7] - 2026-12-09
 
 ### Fixed
@@ -15,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- Properly handle AMQP credentials with underscores. Do not replace duble underscores in env values,
+- Properly handle AMQP credentials with underscores. Do not replace double underscores in env values,
   replace it in env variable name only
 
 ## [1.3.5] - 2026-10-05
