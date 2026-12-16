@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+## [1.4.0-rc.6] - 2026-12-16
+
+Includes changes from v1.3.8
+
 ### Added
 
 - Expose a new /healtz endpoint to check whether the AMQP connection toward RabbitMQ instance
