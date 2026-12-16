@@ -49,6 +49,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Update VerneMQ to 2.0.1
 - Use mississippi as AMQP publisher
 
+## [1.3.7] - 2026-12-09
+
+### Fixed
+
+- Enable keepalive for ScyllaDB connections.
+
 ## [1.3.6] - 2026-10-28
 
 ### Fixed
