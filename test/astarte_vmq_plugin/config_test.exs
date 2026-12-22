@@ -26,6 +26,10 @@ defmodule Astarte.VMQ.Plugin.ConfigTest do
 
     old_opts = Config.amqp_options()
 
+    on_exit(fn ->
+      Application.put_env(:astarte_vmq_plugin, :amqp_options, old_opts)
+    end)
+
     Application.put_env(:astarte_vmq_plugin, :amqp_options, opts)
     Config.init()
 
@@ -33,10 +37,6 @@ defmodule Astarte.VMQ.Plugin.ConfigTest do
     assert Keyword.get(new_opts, :username) == "user"
     assert Keyword.get(new_opts, :password) == "password"
     assert Keyword.get(new_opts, :virtual_host) == "/"
-
-    on_exit(fn ->
-      Application.put_env(:astarte_vmq_plugin, :amqp_options, old_opts)
-    end)
   end
 
   test "config init correctly converts data_queue_prefix to elixir string" do
@@ -44,14 +44,14 @@ defmodule Astarte.VMQ.Plugin.ConfigTest do
 
     old_data_queue_prefix = Config.data_queue_prefix()
 
+    on_exit(fn ->
+      Application.put_env(:astarte_vmq_plugin, :data_queue_prefix, old_data_queue_prefix)
+    end)
+
     Application.put_env(:astarte_vmq_plugin, :data_queue_prefix, data_queue_prefix)
     Config.init()
 
     assert Config.data_queue_prefix() == to_string(data_queue_prefix)
-
-    on_exit(fn ->
-      Application.put_env(:astarte_vmq_plugin, :data_queue_prefix, old_data_queue_prefix)
-    end)
   end
 
   test "config init correctly converts cassandra_nodes to elixir string" do
@@ -59,13 +59,15 @@ defmodule Astarte.VMQ.Plugin.ConfigTest do
 
     elixir_cassandra_nodes = ["something"]
 
+    old_cassandra_nodes = Application.get_env(:astarte_vmq_plugin, :cassandra_nodes)
+
+    on_exit(fn ->
+      Application.put_env(:astarte_vmq_plugin, :cassandra_nodes, old_cassandra_nodes)
+    end)
+
     Application.put_env(:astarte_vmq_plugin, :cassandra_nodes, erlang_cassandra_nodes)
     Config.init()
 
     assert elixir_cassandra_nodes == Config.xandra_options!()[:nodes]
-
-    on_exit(fn ->
-      Application.put_env(:astarte_vmq_plugin, :data_queue_prefix, elixir_cassandra_nodes)
-    end)
   end
 end
