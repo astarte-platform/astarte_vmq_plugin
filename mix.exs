@@ -90,8 +90,7 @@ defmodule Astarte.VMQ.Plugin.Mixfile do
       {:mississippi, github: "secomind/mississippi", branch: "release-1.0"},
       {:pretty_log, "~> 0.1"},
       {:flatlog, github: "annopaolo/flatlog"},
-      # https://github.com/elixir-horde/horde/pull/307
-      {:horde, github: "noaccOS/horde", branch: "push-lltzzsxmwmnm"},
+      {:horde, github: "elixir-horde/horde"},
       {:dialyxir, "~> 1.4", only: [:dev, :ci], runtime: false},
       {:xandra, "~> 0.19.4"},
       {:castore, "~> 1.0"},
